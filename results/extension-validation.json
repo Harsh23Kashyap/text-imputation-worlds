@@ -1,0 +1,203 @@
+{
+ "validator": "validate/validate_eval.py",
+ "inputs": {
+  "results/eval/runs.jsonl": "2e3cc06a79a3217ce371ae296e5130f233131925547c6d7a7af9b1f17c667cce",
+  "results/eval/summary.json": "cb95aa168d2ef470b9cb9fdd077bd6e5705e75c7df86b3c21f88cea6dc9056ee",
+  "results/eval/progress.jsonl": "e78c35fd428c03b1e52db8fffc4c834b4a1426deb14f767ceede52efb51c040a"
+ },
+ "passed": true,
+ "checks": [
+  {
+   "name": "world count is 100",
+   "ok": true,
+   "detail": "100 rows"
+  },
+  {
+   "name": "seeds are exactly 0 to 99 in order",
+   "ok": true,
+   "detail": "first 5: [0, 1, 2, 3, 4]"
+  },
+  {
+   "name": "seeds unique",
+   "ok": true,
+   "detail": "100 unique of 100"
+  },
+  {
+   "name": "every world has 10,000 rows",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "progress log seeds match runs",
+   "ok": true,
+   "detail": "100 progress lines"
+  },
+  {
+   "name": "all estimates and errors finite",
+   "ok": true,
+   "detail": "0 non-finite of 400"
+  },
+  {
+   "name": "sq_err equals (estimate - tau_sc)^2 for every method",
+   "ok": true,
+   "detail": "0 mismatches of 400; first: []"
+  },
+  {
+   "name": "hidden and clipped fractions in [0, 1], hidden a multiple of 1/10,000",
+   "ok": true,
+   "detail": "bad seeds: []"
+  },
+  {
+   "name": "win count matches summary",
+   "ok": true,
+   "detail": "recomputed 46, reported 46"
+  },
+  {
+   "name": "world denominator matches summary",
+   "ok": true,
+   "detail": "recomputed 100, reported 100"
+  },
+  {
+   "name": "proportion matches summary",
+   "ok": true,
+   "detail": "0.46"
+  },
+  {
+   "name": "Wilson 95% interval matches summary",
+   "ok": true,
+   "detail": "[0.365606, 0.557353]"
+  },
+  {
+   "name": "verdict follows the protocol rule",
+   "ok": true,
+   "detail": "ordering is world-specific (hypothesis supported)"
+  },
+  {
+   "name": "Spearman rho matches summary",
+   "ok": true,
+   "detail": "recomputed 0.734533"
+  },
+  {
+   "name": "mechanism prediction flag (rho > 0.3) matches",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "mean squared errors match summary",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "median squared errors match summary",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "sealed files unchanged since freeze",
+   "ok": true,
+   "detail": "changed: []"
+  },
+  {
+   "name": "run receipt inputs match sealed hashes, exit 0",
+   "ok": true,
+   "detail": "returncode 0, mismatched []"
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder: swap worlds 0 and 1",
+   "rejected": true,
+   "failed_checks": [
+    "seeds are exactly 0 to 99 in order",
+    "progress log seeds match runs"
+   ]
+  },
+  {
+   "name": "score change: shrink full sq_err in world 1",
+   "rejected": true,
+   "failed_checks": [
+    "sq_err equals (estimate - tau_sc)^2 for every method",
+    "win count matches summary",
+    "proportion matches summary",
+    "Wilson 95% interval matches summary",
+    "Spearman rho matches summary",
+    "mean squared errors match summary",
+    "median squared errors match summary"
+   ]
+  },
+  {
+   "name": "membership change: replace world 99 with a copy of world 0",
+   "rejected": true,
+   "failed_checks": [
+    "seeds are exactly 0 to 99 in order",
+    "seeds unique",
+    "progress log seeds match runs",
+    "Spearman rho matches summary",
+    "mean squared errors match summary",
+    "median squared errors match summary"
+   ]
+  },
+  {
+   "name": "label flip: swap full and naive in world 0 (identity kept)",
+   "rejected": true,
+   "failed_checks": [
+    "win count matches summary",
+    "proportion matches summary",
+    "Wilson 95% interval matches summary",
+    "Spearman rho matches summary",
+    "mean squared errors match summary",
+    "median squared errors match summary"
+   ]
+  },
+  {
+   "name": "membership change: drop world 99",
+   "rejected": true,
+   "failed_checks": [
+    "world count is 100",
+    "seeds are exactly 0 to 99 in order",
+    "progress log seeds match runs",
+    "win count matches summary",
+    "world denominator matches summary",
+    "proportion matches summary",
+    "Wilson 95% interval matches summary",
+    "Spearman rho matches summary",
+    "mean squared errors match summary",
+    "median squared errors match summary"
+   ]
+  },
+  {
+   "name": "summary win count raised by 1",
+   "rejected": true,
+   "failed_checks": [
+    "win count matches summary"
+   ]
+  }
+ ],
+ "recomputed": {
+  "primary_endpoint": 0.46,
+  "full_beats_both": 46,
+  "worlds": 100,
+  "wilson95": [
+   0.36560643853331865,
+   0.5573531460647615
+  ],
+  "verdict": "ordering is world-specific (hypothesis supported)",
+  "spearman_rho": 0.7345334533453345,
+  "mean_sq_err": {
+   "naive": 0.0004302663214255235,
+   "no_text": 0.0002801223884998831,
+   "no_y": 0.0009778543098660805,
+   "full": 0.0008393810006223719
+  },
+  "median_sq_err": {
+   "naive": 7.638935769418954e-05,
+   "no_text": 8.708210261702105e-05,
+   "no_y": 5.337532225827731e-05,
+   "full": 5.195928263779168e-05
+  },
+  "world_counts": {
+   "naive_beats_full": 50,
+   "no_text_beats_full": 46
+  }
+ }
+}

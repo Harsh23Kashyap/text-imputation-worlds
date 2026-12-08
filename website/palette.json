@@ -1,0 +1,22 @@
+{
+ "pairs": [
+  {"name": "light body text on page", "fg": "#1c201b", "bg": "#f6f3ea", "kind": "text"},
+  {"name": "light body text on sheet", "fg": "#1c201b", "bg": "#fffdf7", "kind": "text"},
+  {"name": "light muted text on page", "fg": "#4a5148", "bg": "#f6f3ea", "kind": "text"},
+  {"name": "light muted text on sheet", "fg": "#4a5148", "bg": "#fffdf7", "kind": "text"},
+  {"name": "light accent text and links on page", "fg": "#004818", "bg": "#f6f3ea", "kind": "text"},
+  {"name": "light accent on sheet", "fg": "#004818", "bg": "#fffdf7", "kind": "text"},
+  {"name": "light button label on accent", "fg": "#fffdf7", "bg": "#004818", "kind": "text"},
+  {"name": "light hollow cell and dot stroke on sheet", "fg": "#5c635a", "bg": "#fffdf7", "kind": "ui"},
+  {"name": "light control border on page", "fg": "#6b7268", "bg": "#f6f3ea", "kind": "ui"},
+  {"name": "dark body text on page", "fg": "#e6e9e2", "bg": "#121512", "kind": "text"},
+  {"name": "dark body text on sheet", "fg": "#e6e9e2", "bg": "#1a1e1a", "kind": "text"},
+  {"name": "dark muted text on page", "fg": "#b1b8ad", "bg": "#121512", "kind": "text"},
+  {"name": "dark muted text on sheet", "fg": "#b1b8ad", "bg": "#1a1e1a", "kind": "text"},
+  {"name": "dark accent text and links on page", "fg": "#7cc893", "bg": "#121512", "kind": "text"},
+  {"name": "dark accent on sheet", "fg": "#7cc893", "bg": "#1a1e1a", "kind": "text"},
+  {"name": "dark button label on accent", "fg": "#121512", "bg": "#7cc893", "kind": "text"},
+  {"name": "dark hollow cell and dot stroke on sheet", "fg": "#9aa196", "bg": "#1a1e1a", "kind": "ui"},
+  {"name": "dark control border on page", "fg": "#8c9389", "bg": "#121512", "kind": "ui"}
+ ]
+}

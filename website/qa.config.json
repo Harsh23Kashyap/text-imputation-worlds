@@ -1,0 +1,17 @@
+{
+  "base": "/",
+  "readySelector": "#app[data-ready]",
+  "retrySelector": "#retry",
+  "errorSelector": "#error",
+  "storageKeys": ["textcausal-bench"],
+  "steps": [
+    {"name": "choose world 17", "actions": [{"select": ["#world", "17"]}], "expect": [{"text": ["#sheet-seed", "^17$"]}, {"text": ["#compare-out", "World 17"]}]},
+    {"name": "show only worlds where full did not win", "actions": [{"select": ["#filter", "lost"]}], "expect": [{"count": ["#world option", 54]}]},
+    {"name": "compare with world 5", "actions": [{"select": ["#compare", "5"]}], "expect": [{"text": ["#compare-out", "World 5"]}]},
+    {"name": "open methods", "actions": [{"click": "#d-methods summary"}], "expect": [{"visible": "#d-methods p"}]}
+  ],
+  "motion": {"reducedExpect": [{"hidden": "#play"}, {"visible": "#reduced-note"}], "play": "#play", "pausedExpect": [{"text": ["#playstate", "paused"]}]},
+  "colorSchemes": ["dark"],
+  "export": {"trigger": "#export", "checker": "python3 website/tools/check_export.py {file}"},
+  "minTabStops": 8
+}

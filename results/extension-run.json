@@ -1,0 +1,15 @@
+{
+ "ran": true,
+ "command": "cd ../../toolkit && python3 -m prt heavy -- <prt.integrity.run_with_receipt wrapper> environment/.venv/bin/python scripts/run_eval.py; then the same wrapper around environment/.venv/bin/python scripts/analyze_eval.py results/eval/runs.jsonl results/eval/summary.json",
+ "started": "2026-12-06T03:32:07+0530",
+ "finished": "2026-12-06T03:34:14+0530",
+ "exit_code": 0,
+ "outputs": [
+  "results/eval/runs.jsonl",
+  "results/eval/progress.jsonl",
+  "results/eval/summary.json",
+  "results/eval/receipt-run_eval.json.gz",
+  "results/eval/receipt-analyze_eval.json.gz"
+ ],
+ "receipts": 2
+}

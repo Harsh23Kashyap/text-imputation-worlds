@@ -1,0 +1,34 @@
+{
+ "label": "clean rerun",
+ "environment": "same locked venv (environment/.venv from uv.lock, Python 3.12, numpy 2.2.6, scikit-learn 1.6.1), no new build; PYTHONDONTWRITEBYTECODE=1, python -B -s, PYTHONNOUSERSITE=1",
+ "commands": [
+  "cd ../../toolkit && python3 -m prt heavy -- /usr/bin/env PYTHONDONTWRITEBYTECODE=1 PYTHONNOUSERSITE=1 PYTHONHASHSEED=0 <pkg>/environment/.venv/bin/python -B -s <pkg>/scripts/run_eval.py <pkg>/results/rerun-1",
+  "cd ../../toolkit && python3 -m prt heavy -- /usr/bin/env PYTHONDONTWRITEBYTECODE=1 PYTHONNOUSERSITE=1 <pkg>/environment/.venv/bin/python -B -s <pkg>/scripts/analyze_eval.py <pkg>/results/rerun-1/runs.jsonl <pkg>/results/rerun-1/summary.json",
+  "python3 -B validate/compare_rerun.py results/eval results/rerun-1 results/rerun.json"
+ ],
+ "sealed_dir": "results/eval",
+ "rerun_dir": "results/rerun-1",
+ "compared": [
+  "runs.jsonl[*].seed",
+  "runs.jsonl[*].sq_err.{naive,no_text,no_y,full}",
+  "runs.jsonl[*].tau_sc",
+  "runs.jsonl[*].frac_hidden",
+  "runs.jsonl[*].frac_clipped",
+  "win count",
+  "summary.primary",
+  "summary.mechanism.spearman_frac_hidden_vs_log10_full_err"
+ ],
+ "excluded_fields": [
+  "progress.jsonl seconds (timings)",
+  "receipt seconds and stderr"
+ ],
+ "tolerances": {
+  "sq_err, tau_sc, fractions": "equal to 6 significant figures",
+  "win count": "exact",
+  "summary.primary": "exact"
+ },
+ "worlds_compared": 100,
+ "bit_identical_sq_err": "400 of 400",
+ "matched": true,
+ "differences": []
+}

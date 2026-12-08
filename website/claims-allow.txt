@@ -1,0 +1,3 @@
+# structural: publication year and license version
+2018
+4.0

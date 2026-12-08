@@ -1,0 +1,17 @@
+{
+ "worlds": 100,
+ "full_beats_naive": 50,
+ "full_beats_no_text": 54,
+ "no_y_beats_both": 38,
+ "frac_hidden_min": 0.0217,
+ "frac_hidden_max": 0.9868,
+ "frac_hidden_median": 0.5066999999999999,
+ "low_hidden": {
+  "worlds": 50,
+  "full_beats_both": 29
+ },
+ "high_hidden": {
+  "worlds": 50,
+  "full_beats_both": 17
+ }
+}

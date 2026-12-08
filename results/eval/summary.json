@@ -1,0 +1,32 @@
+{
+ "primary": {
+  "full_beats_both": 46,
+  "worlds": 100,
+  "proportion": 0.46,
+  "wilson95": [
+   0.36560643853331865,
+   0.5573531460647615
+  ],
+  "verdict": "ordering is world-specific (hypothesis supported)"
+ },
+ "mechanism": {
+  "spearman_frac_hidden_vs_log10_full_err": 0.7345334533453345,
+  "p_value": 3.4041366173853863e-18,
+  "predicted": "rho > 0.3",
+  "met": true
+ },
+ "secondary": {
+  "mean_sq_err": {
+   "naive": 0.0004302663214255235,
+   "no_text": 0.0002801223884998831,
+   "no_y": 0.0009778543098660807,
+   "full": 0.0008393810006223719
+  },
+  "median_sq_err": {
+   "naive": 7.638935769418954e-05,
+   "no_text": 8.708210261702105e-05,
+   "no_y": 5.337532225827731e-05,
+   "full": 5.195928263779168e-05
+  }
+ }
+}

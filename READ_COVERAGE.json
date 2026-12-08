@@ -1,0 +1,81 @@
+{
+ "paper": {
+  "title": "Challenges of Using Text Classifiers for Causal Inference",
+  "version": "DOI 10.18653/v1/D18-1488 (ACL Anthology D18-1488)",
+  "url": "https://aclanthology.org/D18-1488.pdf",
+  "pdf_sha256": "a8aa6908e2f536dd92efa8507d4ae4c1d7bec41c4df7f564aea567a1f25fcdc2"
+ },
+ "depth": "express",
+ "sections_read": [
+  "Abstract",
+  "1 Introduction",
+  "2 Causal Inference, Briefly",
+  "3 Causal Models",
+  "4 Causal Models for Text Data",
+  "5 Experiments",
+  "6 Results",
+  "7 Related Work",
+  "8 Future Directions",
+  "Appendix A",
+  "Appendix B",
+  "Appendix C",
+  "Appendix D Synthetic Data Distribution",
+  "Appendix E Additional Experiments"
+ ],
+ "pages_total": 13,
+ "pages_read": 12,
+ "pages_skimmed": 1,
+ "figures_total": 6,
+ "figures_inspected": [
+  "Figure 1 (DAGs, text extraction)",
+  "Figure 2 (example rows, text extraction)",
+  "Figure 3 (DAGs with text, text extraction)",
+  "Figure 4 (functionals, text extraction)",
+  "Figure 5 (rendered page 8 image)",
+  "Figure 6 (rendered page 13 image)"
+ ],
+ "code": {
+  "repo": "https://github.com/zachwooddoughty/emnlp2018-causal",
+  "commit": "1baf24334a079638fb044eace3b52256f964b384",
+  "license": "none (no LICENSE file)",
+  "files_read": [
+   {
+    "path": "datasets.py",
+    "lines": 168
+   },
+   {
+    "path": "utils.py",
+    "lines": 127
+   },
+   {
+    "path": "missing_data.py",
+    "lines": 264
+   },
+   {
+    "path": "measurement_error.py",
+    "lines": 130
+   }
+  ]
+ },
+ "excluded": [
+  {
+   "path": "build_yelp_dataset.py",
+   "reason": "Yelp data not used"
+  },
+  {
+   "path": "measurement_error.py lines 131-418",
+   "reason": "measurement error experiment not reproduced"
+  },
+  {
+   "path": "page 10",
+   "reason": "references only, skimmed"
+  }
+ ],
+ "open_questions": [
+  "synthetic() calls np.random.seed(42) at the start of every run, so the k=10 repeated runs in missing_data.py look identical; the paper reports averages and error bars over 10 experiments. Not yet run.",
+  "missing_data.py computes the error bar as 1.96*std/sqrt(n_examples), not over sqrt(k) runs.",
+  "Appendix D sets zeta=0.5; the code default topic_std is 0.2 and only max(100, V//50) word effects are nonzero, which the paper does not state.",
+  "Appendix D gives R_A ~ Ber(0.7+0.2C-0.4Y+sum w_i T_i) as the probability of being observed; the code uses the same expression as the probability that A is masked.",
+  "With 4,334 word effects of sd 0.1 on binary words, the missingness probability is mostly clipped to 0.01 or 0.99 in the code; how much this matters is untested."
+ ]
+}

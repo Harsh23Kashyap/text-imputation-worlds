@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <title>Missing treatments and text: a study of one synthetic experiment</title>
+  <meta name="description" content="An independent rerun of the synthetic missing-treatment experiment in Challenges of Using Text Classifiers for Causal Inference, with fresh worlds and a world bench.">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <p class="kicker">An independent study of one experiment in <cite>Challenges of Using Text Classifiers for Causal Inference</cite> (Wood-Doughty, Shpitser and Dredze, EMNLP 2018)</p>
+  </header>
+  <main id="main">
+    <p id="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
+    <div id="error" hidden>
+      <p>The saved results could not be loaded. The page needs data.json from the same folder; check the connection and try again.</p>
+      <button id="retry" type="button">Retry</button>
+    </div>
+    <div id="app" hidden>
+      <section class="lead" aria-labelledby="q">
+        <div class="lead-text">
+          <h1 id="q">When a text classifier's treatment label is missing, does the text help fill it in?</h1>
+          <p>Some rows in a study have no treatment label, because the classifier that would supply it was never run on them or its label was withheld. The paper compares three ways to recover the treatment effect: drop those rows (naive), fill the label in from the confounder and the outcome (no text), or fill it in from the confounder, the outcome and the document's words (full).</p>
+          <h2 class="h-small">What the paper showed</h2>
+          <p>In the paper's synthetic experiment, full imputation has the lowest error of the three as the number of rows grows.</p>
+          <h2 class="h-small">What the released code gives today, in one fixed world</h2>
+          <p data-claim="C7"></p>
+          <p class="actions"><a class="button primary" href="#bench">Open the world bench</a></p>
+        </div>
+        <figure class="sheet saved" aria-labelledby="saved-cap">
+          <figcaption id="saved-cap" class="sheet-head"></figcaption>
+          <div id="saved-sheet"></div>
+        </figure>
+      </section>
+
+      <section class="contains" aria-labelledby="contains-h">
+        <h2 id="contains-h">What this page holds</h2>
+        <dl class="pair-list">
+          <dt>Replicated</dt><dd>The authors' released code, run unchanged, in the one world it draws.</dd>
+          <dt>Extended and measured</dt><dd>Our own reimplementation of the same data distribution, run in fresh worlds, one per seed, counting how often the paper's ordering holds.</dd>
+          <dt>Application</dt><dd>A bench where you pick one of those worlds, read its four errors, set it beside another, and export the pair with a file a checker in this site can verify.</dd>
+        </dl>
+      </section>
+
+      <div class="halves">
+        <section class="half" aria-labelledby="paper-h">
+          <h2 id="paper-h">One fixed world: the paper and its released code</h2>
+          <p>The paper draws documents from a topic model, sets a treatment from the confounder and the text, then hides some treatments with a probability that depends on the words. It estimates the effect of the treatment on the outcome with each method and plots the squared error against the true effect.</p>
+          <p data-claim="C8"></p>
+          <p data-claim="C7"></p>
+        </section>
+        <section class="half" aria-labelledby="ours-h">
+          <h2 id="ours-h">Fresh worlds from the same distribution: our extension</h2>
+          <p>The paper's curves describe one world. We asked whether the ordering holds when each seed draws a new world from the same distribution, with the released code's settings. This is a difference in setup. Our generator cannot rebuild the paper's seed, and we did not test that world.</p>
+          <p data-claim="C1"></p>
+          <p data-claim="C2"></p>
+          <p data-claim="C3"></p>
+          <p data-claim="C4"></p>
+        </section>
+      </div>
+
+      <section class="chart-block" aria-labelledby="chart-h">
+        <h2 id="chart-h">Fresh worlds: hidden share against full imputation's error</h2>
+        <p data-claim="C5"></p>
+        <figure class="sheet">
+          <div class="scroll-region" role="region" aria-label="Scatter of worlds by hidden share and error" tabindex="0">
+            <svg id="scatter" viewBox="0 0 640 380" role="img" aria-labelledby="scatter-cap"></svg>
+          </div>
+          <figcaption id="scatter-cap">Each dot is one world. Across: share of rows with a hidden treatment. Up: log10 of full imputation's squared error. Filled dots: full beat both naive and no text. Hollow dots: it did not. The ring marks the world open on the bench.</figcaption>
+        </figure>
+        <p data-claim="C6"></p>
+        <div class="walk">
+          <button id="play" type="button">Walk through by hidden share</button>
+          <button id="reset" type="button">Reset</button>
+          <p id="playstate" aria-live="polite">paused</p>
+        </div>
+        <p id="reduced-note" class="muted" hidden>Reduced motion is on, so the walk-through is off; choose worlds on the bench instead.</p>
+      </section>
+
+      <section id="bench" class="bench" aria-labelledby="bench-h" tabindex="-1">
+        <h2 id="bench-h">World bench: fresh worlds at 10,000 rows</h2>
+        <div class="bench-controls">
+          <label>Show
+            <select id="filter">
+              <option value="all">all worlds</option>
+              <option value="won">worlds where full won</option>
+              <option value="lost">worlds where full did not win</option>
+            </select>
+          </label>
+          <label>World
+            <select id="world"></select>
+          </label>
+          <label>Compare with
+            <select id="compare"></select>
+          </label>
+        </div>
+        <div class="bench-grid">
+          <article class="sheet" aria-labelledby="sheet-title">
+            <h3 id="sheet-title">World <span id="sheet-seed"></span></h3>
+            <div id="sheet"></div>
+          </article>
+          <article class="sheet" aria-labelledby="cmp-title">
+            <h3 id="cmp-title">Side by side</h3>
+            <div id="compare-out"></div>
+          </article>
+        </div>
+        <p class="actions"><button id="export" type="button" class="primary">Export this pair as JSON</button></p>
+        <p class="muted">The export carries the data hash and claim ids. Check it with <code>python3 website/tools/check_export.py file.json</code> from the study folder.</p>
+      </section>
+
+      <section class="more" aria-labelledby="more-h">
+        <h2 id="more-h">Details</h2>
+        <details id="d-methods">
+          <summary>Methods in plain terms</summary>
+          <p>Each world draws a confounder, documents from a topic model, a treatment from the confounder and the words, and an outcome from the treatment and the confounder. A missingness model built from random word weights hides some treatments. Naive drops the hidden rows. No text fits a logistic regression from confounder and outcome on the complete rows and fills the rest. No y uses the confounder and the words. Full uses the confounder, the outcome and the words. Each method's estimate is compared with the true effect, and the squared difference is its error.</p>
+        </details>
+        <details id="d-checks">
+          <summary>Checks on the fresh-world run</summary>
+          <p data-claim="C9"></p>
+          <p data-claim="C10"></p>
+        </details>
+        <details id="d-limits">
+          <summary>Limits</summary>
+          <ul>
+            <li>Synthetic data only, at one size. The paper's Yelp experiment was not run.</li>
+            <li>The released code's topic effect setting was kept, which differs from the paper's appendix.</li>
+            <li>Imputation is a nearly unregularised logistic regression, as in the released code. A regularised model may change the counts; that was not run.</li>
+            <li>The paper's values were read by eye from its figure.</li>
+            <li>scikit-learn printed overflow warnings while fitting; all errors are finite and the cause was not investigated.</li>
+          </ul>
+        </details>
+        <details id="d-sources">
+          <summary>Sources and licenses</summary>
+          <ul>
+            <li>Paper: Wood-Doughty, Shpitser and Dredze, <a href="https://aclanthology.org/D18-1488/">Challenges of Using Text Classifiers for Causal Inference</a>, EMNLP 2018, ACL Anthology, CC BY 4.0.</li>
+            <li>The authors' code (github.com/zachwooddoughty/emnlp2018-causal) has no license, so it was only run privately and none of it is on this page. The experiment here is our own reimplementation.</li>
+            <li>Design checks follow the Unslop signs list by Damir Sokolovsky, CC BY 4.0.</li>
+          </ul>
+        </details>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <p>Built by Harsh Kashyap.</p>
+    <p>An independent study of Challenges of Using Text Classifiers for Causal Inference; not affiliated with or endorsed by its authors.</p>
+  </footer>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
